@@ -4,6 +4,7 @@ import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import Boot from './os/Boot'
 import Section from './os/Section'
+import Footer from './os/Footer'
 import Window from './os/Window'
 import Cat from './os/Cat'
 import Sparkles from './os/Sparkles'
@@ -120,6 +121,7 @@ export default function App() {
           {(['about', 'projects', 'experience', 'skills', 'wins', 'contact'] as AppId[]).map(id => (
             <Section key={id}>{renderApp(id, open)}</Section>
           ))}
+          <Footer />
         </div>}
 
         <nav aria-label="Apps" className="fixed left-1.5 top-14 z-[5] flex flex-col gap-1.5 md:left-4 md:gap-1">
