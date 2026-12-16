@@ -2,7 +2,7 @@
 
 My portfolio, running as a tiny operating system.
 
-Draggable windows, a working terminal, a pixel cat, and two themes (plum and sakura). Try typing `help` in the terminal.
+Draggable windows, a working terminal, a pixel cat, and two themes (midnight and sky). Try typing `help` in the terminal.
 
 Built with React, TypeScript, Vite, Tailwind CSS and Motion.
 

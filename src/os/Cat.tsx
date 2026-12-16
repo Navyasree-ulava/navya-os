@@ -6,7 +6,7 @@ const art = [
   '..obbbbbbbbbbbo.', '.obbbbbbbbbbbbbo', '.obbbbbbbbbbbbbo', '.obbbbbbbbbbbbbo',
   '.opbbbbbppbbbbpo', '.obbbbbbbbbbbbbo', '..obbbbbbbbbbbo.', '...ooooooooooo..',
 ]
-const fill: Record<string, string> = { o: '#4b3466', b: '#efe4ff', p: '#ff9ecb' }
+const fill: Record<string, string> = { o: '#24406e', b: '#e3f0ff', p: '#7cc4ff' }
 
 export default function Cat() {
   const ref = useRef<HTMLButtonElement>(null)
@@ -42,8 +42,8 @@ export default function Cat() {
       <svg viewBox="0 0 17 12" shapeRendering="crispEdges" className="w-full drop-shadow-lg">
         {art.flatMap((row, y) => [...row].map((ch, x) => fill[ch] && <rect key={x + '-' + y} x={x} y={y} width="1.02" height="1.02" fill={fill[ch]} />))}
         {[5, 11].map(x => shut
-          ? <rect key={x} x={x - 0.5} y={7} width="2" height="0.6" fill="#4b3466" />
-          : <rect key={x} x={x + look.x * 0.6} y={5.6 + look.y * 0.6} width="1.2" height="2" fill="#4b3466" />)}
+          ? <rect key={x} x={x - 0.5} y={7} width="2" height="0.6" fill="#24406e" />
+          : <rect key={x} x={x + look.x * 0.6} y={5.6 + look.y * 0.6} width="1.2" height="2" fill="#24406e" />)}
       </svg>
     </button>
   )

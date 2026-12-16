@@ -42,12 +42,12 @@ export default function App() {
   const heroY = useTransform(scrollY, [0, 420], [0, -110])
   const [booting, setBooting] = useState(true)
   const [wins, setWins] = useState<Win[]>([])
-  const [sakura, setSakura] = useState(() => { try { return localStorage.getItem('theme') === 'sakura' } catch { return false } })
+  const [sky, setSky] = useState(() => { try { return localStorage.getItem('theme') === 'sky' } catch { return false } })
 
   useEffect(() => {
-    document.documentElement.dataset.theme = sakura ? 'sakura' : 'plum'
-    try { localStorage.setItem('theme', sakura ? 'sakura' : 'plum') } catch { /* storage blocked */ }
-  }, [sakura])
+    document.documentElement.dataset.theme = sky ? 'sky' : 'midnight'
+    try { localStorage.setItem('theme', sky ? 'sky' : 'midnight') } catch { /* storage blocked */ }
+  }, [sky])
 
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -91,7 +91,7 @@ export default function App() {
             <a className="hover:text-[var(--pink)]" href={me.github} target="_blank" rel="noreferrer">github</a>
             <a className="hover:text-[var(--pink)]" href={me.linkedin} target="_blank" rel="noreferrer">linkedin</a>
             <Clock />
-            <button onClick={() => setSakura(!sakura)} aria-label="Toggle theme" className="text-base">{sakura ? '☾' : '☀'}</button>
+            <button onClick={() => setSky(!sky)} aria-label="Toggle theme" className="text-base">{sky ? '☾' : '☀'}</button>
           </div>
         </header>
         <motion.div aria-hidden style={{ scaleX: scrollYProgress }} className="fixed inset-x-0 top-9 z-[500] h-0.5 origin-left bg-gradient-to-r from-[var(--lav)] via-[var(--pink)] to-[var(--gold)]" />
