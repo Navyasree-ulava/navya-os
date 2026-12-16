@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import Terminal from './os/Terminal'
 import { AnimatePresence, motion } from 'motion/react'
 import { experience, me, projects, skills, wins, type Project } from './data'
 
@@ -187,8 +188,9 @@ function Resume() {
   )
 }
 
-export function renderApp(id: AppId, _open: (id: AppId) => void): ReactNode {
+export function renderApp(id: AppId, open: (id: AppId) => void): ReactNode {
   switch (id) {
+    case 'terminal': return <Terminal open={open} />
     case 'about': return <About />
     case 'projects': return <Projects />
     case 'experience': return <Experience />

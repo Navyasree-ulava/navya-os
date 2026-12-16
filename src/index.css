@@ -44,8 +44,6 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-mono);
-  font-variant-ligatures: none;
-  font-feature-settings: "calt" 0;
   -webkit-font-smoothing: antialiased;
   transition: background 0.5s, color 0.5s;
 }
@@ -78,3 +76,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.heart { animation: heart 1s ease-out forwards; }
+@keyframes heart { to { transform: translateY(-38px) scale(1.4); opacity: 0; } }

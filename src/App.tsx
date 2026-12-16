@@ -3,6 +3,8 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import Boot from './os/Boot'
 import Dock from './os/Dock'
 import Window from './os/Window'
+import Cat from './os/Cat'
+import Sparkles from './os/Sparkles'
 import { apps, renderApp, type AppDef, type AppId } from './apps'
 import { me } from './data'
 
@@ -68,7 +70,7 @@ export default function App() {
           <div className="blob -left-[15vmax] -top-[20vmax]" style={{ background: 'var(--blob1)' }} />
           <div className="blob -bottom-[25vmax] -right-[15vmax]" style={{ background: 'var(--blob2)', animationDelay: '-9s' }} />
           <div className="blob left-[30%] top-[35%]" style={{ background: 'var(--blob3)', animationDelay: '-17s' }} />
-          {stars.map((s, i) => <span key={i} className="twinkle absolute size-[3px] rounded-full bg-[var(--lav)]" style={{ left: s.x + '%', top: s.y + '%', animationDelay: s.d + 's' }} />)}
+          <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_42%_34%_at_50%_46%,transparent_60%,black)]">{stars.map((s, i) => <span key={i} className="twinkle absolute size-[3px] rounded-full bg-[var(--lav)]" style={{ left: s.x + '%', top: s.y + '%', animationDelay: s.d + 's' }} />)}</div>
         </div>
 
         <header className="glass absolute inset-x-0 top-0 z-[500] flex h-9 items-center justify-between border-x-0 border-t-0 px-4 text-xs">
@@ -110,6 +112,8 @@ export default function App() {
           <span className="text-2xl">📄</span>resume.pdf
         </button>
 
+        <Cat />
+        <Sparkles />
         <AnimatePresence>
           {wins.map((w, i) => {
             const a = all.find(x => x.id === w.id)!
