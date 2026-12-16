@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion, useScroll, useTransform } from 'motion/react'
+import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
 import Boot from './os/Boot'
 import Section from './os/Section'
 import Window from './os/Window'
@@ -46,6 +48,12 @@ export default function App() {
     try { localStorage.setItem('theme', sakura ? 'sakura' : 'plum') } catch { /* storage blocked */ }
   }, [sakura])
 
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const lenis = new Lenis({ autoRaf: true, lerp: 0.09 })
+    return () => lenis.destroy()
+  }, [])
+
   const done = useCallback(() => setBooting(false), [])
   const open = useCallback((id: AppId) => setWins(ws => {
     const z = ++zTop
@@ -70,9 +78,9 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <main className="relative min-h-full">
         <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
-          <div className="blob -left-[15vmax] -top-[20vmax]" style={{ background: 'var(--blob1)' }} />
-          <div className="blob -bottom-[25vmax] -right-[15vmax]" style={{ background: 'var(--blob2)', animationDelay: '-9s' }} />
-          <div className="blob left-[30%] top-[35%]" style={{ background: 'var(--blob3)', animationDelay: '-17s' }} />
+          <div className="blob -left-[15vmax] -top-[20vmax]" style={{ background: 'radial-gradient(closest-side, var(--blob1), transparent)' }} />
+          <div className="blob -bottom-[25vmax] -right-[15vmax]" style={{ background: 'radial-gradient(closest-side, var(--blob2), transparent)', animationDelay: '-9s' }} />
+          <div className="blob left-[30%] top-[35%]" style={{ background: 'radial-gradient(closest-side, var(--blob3), transparent)', animationDelay: '-17s' }} />
           <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_42%_34%_at_50%_46%,transparent_60%,black)]">{stars.map((s, i) => <span key={i} className="twinkle absolute size-[3px] rounded-full bg-[var(--lav)]" style={{ left: s.x + '%', top: s.y + '%', animationDelay: s.d + 's' }} />)}</div>
         </div>
 

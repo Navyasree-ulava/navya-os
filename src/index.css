@@ -60,10 +60,9 @@ body {
   position: absolute;
   width: 55vmax; height: 55vmax;
   border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.45;
+  opacity: 0.55;
+  will-change: transform;
   animation: drift 26s ease-in-out infinite alternate;
-  transition: background 0.5s;
 }
 @keyframes drift {
   to { transform: translate(12vw, 10vh) scale(1.2); }

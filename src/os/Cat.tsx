@@ -24,7 +24,8 @@ export default function Cat() {
       const r = ref.current?.getBoundingClientRect()
       if (!r) return
       const c = (v: number) => Math.max(-1, Math.min(1, Math.round(v / 120)))
-      setLook({ x: c(e.clientX - r.x - r.width / 2), y: c(e.clientY - r.y - r.height / 2) })
+      const x = c(e.clientX - r.x - r.width / 2), y = c(e.clientY - r.y - r.height / 2)
+      setLook(p => p.x === x && p.y === y ? p : { x, y })
     }
     const t = window.setInterval(() => { setBlink(true); open = window.setTimeout(() => setBlink(false), 160) }, 3800)
     window.addEventListener('pointermove', move)

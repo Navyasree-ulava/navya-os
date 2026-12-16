@@ -44,7 +44,7 @@ export default function Window(p: Props) {
           </div>
           <span className="flex-1 pr-16 text-center text-xs text-[var(--muted)]">{p.title}</span>
         </div>
-        <div className="scroll-thin min-h-0 flex-1 overflow-y-auto">{p.children}</div>
+        <div data-lenis-prevent className="scroll-thin min-h-0 flex-1 overflow-y-auto overscroll-contain">{p.children}</div>
       </motion.div>
     </div>
   )
