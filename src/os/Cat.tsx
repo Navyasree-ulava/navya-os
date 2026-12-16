@@ -35,7 +35,7 @@ export default function Cat() {
   const shut = blink || asleep
   return (
     <button ref={ref} aria-label="Pet the cat" onClick={() => { setAsleep(false); setLove(love + 1) }}
-      className="absolute bottom-[72px] right-3 z-[5] w-16 transition-transform hover:-translate-y-1 md:bottom-5 md:right-6 md:w-24">
+      className="fixed bottom-3 right-3 z-[5] w-16 transition-transform hover:-translate-y-1 md:bottom-5 md:right-6 md:w-24">
       {asleep && <span className="twinkle absolute -top-6 right-0 text-sm text-[var(--lav)]">z z z</span>}
       {love > 0 && <span key={love} className="heart pointer-events-none absolute -top-5 left-1/2 text-xl">💗</span>}
       <svg viewBox="0 0 17 12" shapeRendering="crispEdges" className="w-full drop-shadow-lg">

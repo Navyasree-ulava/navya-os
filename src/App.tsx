@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
-import { AnimatePresence, MotionConfig, motion } from 'motion/react'
+import { AnimatePresence, MotionConfig, motion, useScroll, useTransform } from 'motion/react'
 import Boot from './os/Boot'
-import Dock from './os/Dock'
+import Section from './os/Section'
 import Window from './os/Window'
 import Cat from './os/Cat'
 import Sparkles from './os/Sparkles'
@@ -34,6 +34,9 @@ const stars = Array.from({ length: 45 }, (_, i) => ({ x: (i * 61.8) % 100, y: (i
 
 export default function App() {
   const mobile = useMobile()
+  const { scrollY, scrollYProgress } = useScroll()
+  const heroOpacity = useTransform(scrollY, [0, 420], [1, 0])
+  const heroY = useTransform(scrollY, [0, 420], [0, -110])
   const [booting, setBooting] = useState(true)
   const [wins, setWins] = useState<Win[]>([])
   const [sakura, setSakura] = useState(() => { try { return localStorage.getItem('theme') === 'sakura' } catch { return false } })
@@ -65,15 +68,15 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <main className="relative h-full overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      <main className="relative min-h-full">
+        <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
           <div className="blob -left-[15vmax] -top-[20vmax]" style={{ background: 'var(--blob1)' }} />
           <div className="blob -bottom-[25vmax] -right-[15vmax]" style={{ background: 'var(--blob2)', animationDelay: '-9s' }} />
           <div className="blob left-[30%] top-[35%]" style={{ background: 'var(--blob3)', animationDelay: '-17s' }} />
           <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_42%_34%_at_50%_46%,transparent_60%,black)]">{stars.map((s, i) => <span key={i} className="twinkle absolute size-[3px] rounded-full bg-[var(--lav)]" style={{ left: s.x + '%', top: s.y + '%', animationDelay: s.d + 's' }} />)}</div>
         </div>
 
-        <header className="glass absolute inset-x-0 top-0 z-[500] flex h-9 items-center justify-between border-x-0 border-t-0 px-4 text-xs">
+        <header className="glass fixed inset-x-0 top-0 z-[500] flex h-9 items-center justify-between border-x-0 border-t-0 px-4 text-xs">
           <span>✿ <b>NavyaOS</b></span>
           <div className="flex items-center gap-4">
             <a className="hover:text-[var(--pink)]" href={me.github} target="_blank" rel="noreferrer">github</a>
@@ -82,10 +85,12 @@ export default function App() {
             <button onClick={() => setSakura(!sakura)} aria-label="Toggle theme" className="text-base">{sakura ? '☾' : '☀'}</button>
           </div>
         </header>
+        <motion.div aria-hidden style={{ scaleX: scrollYProgress }} className="fixed inset-x-0 top-9 z-[500] h-0.5 origin-left bg-gradient-to-r from-[var(--lav)] via-[var(--pink)] to-[var(--gold)]" />
 
+        <motion.div style={{ opacity: heroOpacity, y: heroY }} className="relative flex min-h-svh flex-col">
         <motion.section initial="hide" animate={booting ? 'hide' : 'show'}
           variants={{ show: { transition: { staggerChildren: 0.07, delayChildren: 0.2 } } }}
-          className="absolute inset-0 flex flex-col items-center justify-center px-6 pb-20 text-center">
+          className="flex flex-1 flex-col items-center justify-center pb-10 pl-16 pr-6 pt-24 text-center md:px-28">
           {[
             <p key="a" className="text-sm text-[var(--mint)]">~ $ whoami</p>,
             <h1 key="b" className="mt-2 font-serif text-6xl leading-[0.95] sm:text-8xl">
@@ -100,16 +105,27 @@ export default function App() {
             <motion.div key={i} variants={{ hide: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0 } }}>{el}</motion.div>
           ))}
         </motion.section>
+        <motion.p animate={{ y: [0, 8, 0] }} transition={{ duration: 1.8, repeat: Infinity }} className="pb-8 text-center text-[11px] text-[var(--muted)]">scroll ↓</motion.p>
+        </motion.div>
 
-        {!mobile && <div className="absolute left-4 top-14 flex flex-col gap-3">
-          {apps.filter(a => a.id !== 'terminal').map(a => (
-            <button key={a.id} onClick={() => open(a.id)} className="flex w-24 flex-col items-center gap-1 rounded-xl p-2 text-[11px] transition hover:bg-[var(--line)]">
-              <span className="text-3xl">{a.emoji}</span>{a.label}
-            </button>
+        {!booting && <div className="relative pb-10 pl-16 pr-3 md:px-32">
+          {(['about', 'projects', 'experience', 'skills', 'wins', 'contact'] as AppId[]).map(id => (
+            <Section key={id}>{renderApp(id, open)}</Section>
           ))}
         </div>}
-        <button onClick={() => open('resume')} className="absolute right-3 top-12 flex flex-col items-center gap-0.5 rounded-xl p-2 text-[10px] text-[var(--muted)] transition hover:bg-[var(--line)] hover:text-[var(--text)]">
-          <span className="text-2xl">📄</span>resume.pdf
+
+        <nav aria-label="Apps" className="fixed left-1.5 top-14 z-[5] flex flex-col gap-1.5 md:left-4 md:gap-1">
+          {apps.map(a => (
+            <motion.button key={a.id} onClick={() => open(a.id)} aria-label={a.label} title={a.label}
+              whileHover={{ scale: 1.1, x: 4 }} whileTap={{ scale: 0.92 }}
+              className="relative grid size-11 place-items-center rounded-xl text-[11px] transition-colors hover:bg-[var(--line)] max-md:glass md:flex md:h-auto md:w-24 md:flex-col md:items-center md:gap-0.5 md:p-1.5">
+              <span className="text-xl md:text-3xl">{a.emoji}</span><span className="hidden md:block">{a.label}</span>
+              {wins.some(w => w.id === a.id) && <span className="absolute right-1 top-1 size-1.5 rounded-full bg-[var(--pink)]" />}
+            </motion.button>
+          ))}
+        </nav>
+        <button onClick={() => open('resume')} aria-label="resume.pdf" className="fixed left-1.5 top-[415px] z-[5] flex w-11 flex-col items-center gap-0.5 rounded-xl p-2 md:left-auto md:right-3 md:top-12 md:w-auto text-[10px] text-[var(--muted)] transition hover:bg-[var(--line)] hover:text-[var(--text)]">
+          <span className="text-xl md:text-2xl">📄</span><span className="hidden md:block">resume.pdf</span>
         </button>
 
         <Cat />
@@ -127,8 +143,6 @@ export default function App() {
             )
           })}
         </AnimatePresence>
-
-        <Dock apps={apps} mobile={mobile} open={wins.map(w => w.id)} onOpen={open} />
       </main>
       <AnimatePresence>{booting && <Boot onDone={done} />}</AnimatePresence>
     </MotionConfig>

@@ -18,7 +18,7 @@ export default function Window(p: Props) {
   const dot = 'grid size-3.5 place-items-center rounded-full text-[9px] leading-none text-transparent transition group-hover/b:text-black/70 group-hover/b:scale-110'
 
   return (
-    <div className="pointer-events-none absolute inset-0" style={{ zIndex: p.z, visibility: p.minimized ? 'hidden' : 'visible', transition: p.minimized ? 'visibility 0s 0.25s' : undefined }}>
+    <div className="pointer-events-none fixed inset-0" style={{ zIndex: p.z, visibility: p.minimized ? 'hidden' : 'visible', transition: p.minimized ? 'visibility 0s 0.25s' : undefined }}>
       <motion.div
         key={full ? 'full' : 'float'}
         role="dialog" aria-label={p.title}
@@ -32,7 +32,7 @@ export default function Window(p: Props) {
         transition={{ type: 'spring', stiffness: 360, damping: 27 }}
         className="glass pointer-events-auto absolute flex flex-col overflow-hidden rounded-2xl shadow-2xl shadow-black/30"
         style={full
-          ? { left: p.mobile ? 6 : 12, right: p.mobile ? 6 : 12, top: 42, bottom: 76 }
+          ? { left: p.mobile ? 6 : 12, right: p.mobile ? 6 : 12, top: 42, bottom: 12 }
           : { left, top, width: w, height: h }}
       >
         <div onPointerDown={e => !full && drag.start(e)} onDoubleClick={p.onMax}
