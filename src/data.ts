@@ -99,8 +99,8 @@ export const skills: [string, string[]][] = [
 ]
 
 export const wins = [
-  { emoji: '🏆', title: 'Amazon Future Engineer Scholar', text: 'Selected among 40,000+ applicants nationwide for academic excellence and technical merit.' },
-  { emoji: '🌻', title: 'GSSoC Contributor', text: 'Selected as an open-source contributor for GirlScript Summer of Code, working on real-world repositories.' },
+  { emoji: '🏆', title: 'FFE Scholar', text: 'Selected among 40,000+ applicants nationwide for academic excellence and technical merit.' },
+  { emoji: '🌻', title: 'Nexus Spring of Code (NSoC’26) Contributor', text: 'Contributed to open-source repositories by implementing features and resolving issues involving backend services, security validation, developer tooling, and application functionality.' },
   { emoji: '🎓', title: 'B.Tech CSE, SRM AP', text: '2023 - present, with a CGPA of 9.3/10.' },
   { emoji: '⚡', title: 'Intermediate, 97.9%', text: 'Physics, Chemistry and Mathematics at Narayana Junior College.' },
   { emoji: '💯', title: 'SSC, 10/10', text: 'A perfect CGPA at Himalaya School, 2019.' },
